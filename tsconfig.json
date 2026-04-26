@@ -1,0 +1,28 @@
+// ============================================================================
+// tsconfig.json
+// ----------------------------------------------------------------------------
+// TypeScript 컴파일러 설정.
+// Playwright 테스트/페이지 오브젝트/유틸이 같은 규칙으로 빌드되도록 지정.
+// (TypeScript 는 JSONC 를 허용하므로 주석 사용 가능)
+// ============================================================================
+{
+  "compilerOptions": {
+    "target": "ES2022",                     // 빌드 결과 JS 문법 레벨 (Node 18+ 대응)
+    "module": "commonjs",                   // Node 환경 기본 모듈 시스템 (require/exports)
+    "lib": ["ES2022", "DOM"],               // DOM 포함 → page.evaluate() 내 document 사용 가능
+    "strict": true,                         // 엄격 타입 체크 ON (null/undefined, implicit any 등)
+    "esModuleInterop": true,                // CommonJS ↔ ES Module 상호운용 (default import 허용)
+    "skipLibCheck": true,                   // node_modules 의 .d.ts 체크 스킵 → 빌드 속도↑
+    "forceConsistentCasingInFileNames": true, // 파일명 대소문자 엄격 구분 (macOS/Linux 차이 방지)
+    "resolveJsonModule": true,              // JSON 을 import 가능하게
+    "moduleResolution": "node",             // Node 식 모듈 해석 규칙
+    "baseUrl": ".",                         // 경로 별칭의 기준 디렉토리
+    "paths": {                              // 경로 별칭 (import '@pages/LoginPage' 같이 사용 가능)
+      "@pages/*": ["pages/*"],
+      "@utils/*": ["utils/*"],
+      "@fixtures/*": ["fixtures/*"]
+    }
+  },
+  // 컴파일 대상 파일 범위
+  "include": ["tests/**/*.ts", "pages/**/*.ts", "utils/**/*.ts", "fixtures/**/*.ts", "playwright.config.ts"]
+}

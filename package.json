@@ -1,0 +1,20 @@
+{
+  "name": "killerid-playwright",
+  "version": "1.0.0",
+  "description": "Playwright test suite for KillerID admin dashboard (ported from Katalon)",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0",
+    "@types/node": "^20.11.0",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.4.0"
+  }
+}
